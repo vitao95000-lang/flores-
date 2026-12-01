@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return svg;
     }
 
-    // 1. Luzes bokeh suaves no fundo roxo
+    
     function criarBolhaBokeh() {
         const bolha = document.createElement("div");
         bolha.classList.add("bokeh-bolha");
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     setInterval(criarBolhaBokeh, 1000);
 
-    // 2. Flores contínuas do fundo
+    
     function criarFlorFundo() {
         if (!chuvaFloresContainer) return;
 
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     setInterval(criarFlorFundo, 650);
 
-    // 3. Flores que surgem ao clicar na tela e caem bem devagar
+  
     function soltarFloresClique(x, y) {
         const quantidade = 16;
 
