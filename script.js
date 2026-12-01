@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return svg;
     }
 
-    
+    // 1. Luzes bokeh suaves no fundo roxo
     function criarBolhaBokeh() {
         const bolha = document.createElement("div");
         bolha.classList.add("bokeh-bolha");
@@ -74,8 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     setInterval(criarBolhaBokeh, 1000);
 
-   
-    // 2. Flores contínuas do fundo (quantidade aumentada)
+    // 2. Flores contínuas do fundo
     function criarFlorFundo() {
         if (!chuvaFloresContainer) return;
 
@@ -106,7 +105,8 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(criarFlorFundo, i * 400);
     }
     setInterval(criarFlorFundo, 650);
-   
+
+    // 3. Flores que surgem ao clicar na tela e caem bem devagar
     function soltarFloresClique(x, y) {
         const quantidade = 16;
 
@@ -141,12 +141,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.addEventListener("click", (e) => {
-        if (buque.contains(e.target)) {
+        if (buque && buque.contains(e.target)) {
             buque.classList.add("toque-suave");
             setTimeout(() => {
                 buque.classList.remove("toque-suave");
             }, 350);
-            return;
         }
 
         soltarFloresClique(e.clientX, e.clientY);
